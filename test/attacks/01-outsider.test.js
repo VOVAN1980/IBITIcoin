@@ -16,7 +16,7 @@ const OPEN = {
   nftSale: ["buy"],
 };
 
-// Функции V1, через которые сливали и управляли проектом
+// Функции старого токена V1
 const V1_FUNCTIONS = [
   "purchaseCoinToken(address,uint256)", "purchaseCoinBNB()", "sellCoinBNB(uint256,uint256)", "sellCoinToken(address,uint256,uint256)",
   "setAcceptedPayment(address,bool)", "setCoinPriceBNB(uint256)", "setCoinPriceToken(address,uint256)", "setCoinPriceUSD(uint256)",

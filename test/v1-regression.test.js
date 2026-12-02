@@ -1,7 +1,7 @@
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
-// Каждая дыра V1 должна быть невозможна в V2.
+// Функции и поведение старого токена V1 недоступны в V2.
 // Проверка через «белый список»: любая новая функция в контракте уронит этот тест,
 // и её придётся осознанно добавить сюда после ревью.
 
@@ -11,7 +11,7 @@ const TOTAL = E(100_000_000);
 const functionNames = (contract) =>
   [...new Set(contract.interface.fragments.filter((f) => f.type === "function").map((f) => f.name))].sort();
 
-describe("Регрессия V1 → V2: дыры V1 невозможны", function () {
+describe("Регрессия V1 → V2: старые функции недоступны", function () {
   let token, vesting, reserve, attacker;
 
   beforeEach(async () => {
@@ -39,14 +39,14 @@ describe("Регрессия V1 → V2: дыры V1 невозможны", funct
       "freezeAccount", "unfreezeAccount", "flagBot",                      // Has Blacklist
       "setFlags", "setFeeManager", "setFeeDisabled", "setBurnPercentage", // Modifiable tax
       "purchaseCoinToken", "purchaseCoinBNB", "sellCoinToken", "sellCoinBNB",
-      "setCoinPriceToken", "setAcceptedPayment",                          // слив V1
+      "setCoinPriceToken", "setAcceptedPayment",
       "upgradeTo", "upgradeToAndCall",                                    // Upgradeable
       "rescueERC20", "rescueETH", "w",
     ];
     expect(functionNames(token).filter((n) => v1Danger.includes(n))).to.deep.equal([]);
   });
 
-  it("слив V1: снять токены с чужого кошелька без approve невозможно", async () => {
+  it("снять токены с чужого кошелька без approve невозможно", async () => {
     await expect(token.connect(attacker).transferFrom(reserve.address, attacker.address, E(1_300_000)))
       .to.be.revertedWith("ERC20: insufficient allowance");
     await expect(token.connect(attacker).burnFrom(reserve.address, 1n))
@@ -65,7 +65,7 @@ describe("Регрессия V1 → V2: дыры V1 невозможны", funct
     // в коде нет mint ни в каком виде — только конструктор (см. тест белого списка)
   });
 
-  it("вестинг: нет смены токена и графика, releaseTo и rescue (дыры TeamVesting V1)", async () => {
+  it("вестинг: нет смены токена и графика, releaseTo и rescue", async () => {
     expect(functionNames(vesting)).to.deep.equal(
       [
         "FINAL_CLIFF", "FINAL_DURATION", "SECOND_TRANCHE_DELAY",

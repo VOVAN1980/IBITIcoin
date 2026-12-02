@@ -2,7 +2,7 @@ const { expect } = require("chai");
 const { ethers } = require("hardhat");
 const { usdtForIbiti, impliedPrice } = require("../scripts/lib/pool-math");
 
-// Правило после слива V1: любую цену проверяем числами 1 / 1 000 / 1 000 000
+// Правило: любую цену проверяем числами 1 / 1 000 / 1 000 000
 // и для всех сочетаний знаков (6 / 8 / 18).
 describe("Цена пула: 1 / 1 000 / 1 000 000 IBITI при $0.10", function () {
   const cases = [
@@ -23,11 +23,11 @@ describe("Цена пула: 1 / 1 000 / 1 000 000 IBITI при $0.10", function
     });
   }
 
-  it("формула V1 на тех же числах дала бы ~0 — тест её ловит", () => {
+  it("формула с неверными знаками на тех же числах дала бы ~0 — тест её ловит", () => {
     const ibiti = ethers.parseUnits("1000000", 8);
-    const v1Cost = (100_000n * ibiti) / 10n ** 18n; // IBITIcoin.sol:459 (V1)
+    const wrongCost = (100_000n * ibiti) / 10n ** 18n;
     const right = usdtForIbiti(ibiti, "0.10", 8, 18);
-    expect(v1Cost).to.equal(10n);
+    expect(wrongCost).to.equal(10n);
     expect(right).to.equal(ethers.parseUnits("100000", 18));
   });
 });

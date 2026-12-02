@@ -136,8 +136,8 @@ describe("IBITIStaking — стейкинг с запасом наград на 
     });
   });
 
-  describe("дыра V1: награды из чужих вкладов", function () {
-    it("два вклада по 10 000: второй не вышел бы в V1, здесь оба получают всё", async () => {
+  describe("награды не берутся из чужих вкладов", function () {
+    it("два вклада по 10 000: оба получают всё", async () => {
       const c = await deployStaking(I(100), I(6_000));
       await c.connect(alice).stake(I(10_000), 12);
       await c.connect(bob).stake(I(10_000), 12);

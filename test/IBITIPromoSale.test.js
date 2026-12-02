@@ -50,7 +50,7 @@ describe("IBITIPromoSale — контракт сайта, $0,10", function () {
       expect(await usdt.balanceOf(sale.target)).to.equal(0n);
     });
 
-    it("цена из V1 (100000) и другие неверные цены не ставятся ни при создании, ни потом", async () => {
+    it("цена с неверными знаками (100000) и другие неверные цены не ставятся ни при создании, ни потом", async () => {
       const F = await ethers.getContractFactory("IBITIPromoSale");
       await expect(deploySale({ price: 100_000n })).to.be.revertedWithCustomError(F, "PriceOutOfRange");
       await expect(deploySale({ price: 0 })).to.be.revertedWithCustomError(F, "PriceOutOfRange");
@@ -59,7 +59,7 @@ describe("IBITIPromoSale — контракт сайта, $0,10", function () {
       await expect(sale.setPrice(U("0.000999"))).to.be.revertedWithCustomError(sale, "PriceOutOfRange");
     });
 
-    it("USDT не с 18 знаками или IBITI не с 8 знаками: контракт не создаётся (ловушка testnet V1)", async () => {
+    it("USDT не с 18 знаками или IBITI не с 8 знаками: контракт не создаётся", async () => {
       const F = await ethers.getContractFactory("IBITIPromoSale");
       await expect(deploySale({ pay: token.target })).to.be.revertedWithCustomError(F, "WrongDecimals"); // 8 знаков вместо 18
       await expect(deploySale({ ibiti: usdt.target })).to.be.revertedWithCustomError(F, "WrongDecimals"); // 18 вместо 8
@@ -74,7 +74,7 @@ describe("IBITIPromoSale — контракт сайта, $0,10", function () {
     });
   });
 
-  describe("дыры V1", function () {
+  describe("откуда берутся IBITI и USDT", function () {
     it("IBITI идут только с баланса контракта: кошельки владельца и других не трогаются", async () => {
       const ownerBefore = await token.balanceOf(owner.address);
       await sale.unpause();
