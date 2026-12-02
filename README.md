@@ -56,6 +56,27 @@ Holders can burn their own tokens.
 
 Other modules are separate contracts. They are added here as they are deployed.
 
+### Trading
+
+| | |
+|---|---|
+| PancakeSwap V2 pair IBITI/USDT | [`0x5b39C5A553a7355eb47368a9Af5ec5aDB5C7e9d3`](https://bscscan.com/address/0x5b39C5A553a7355eb47368a9Af5ec5aDB5C7e9d3) |
+| Buy on PancakeSwap | [pancakeswap.finance](https://pancakeswap.finance/swap?chain=bsc&outputCurrency=0x71b552D3503fe20610aaA470A96E1838fae8381A&inputCurrency=0x55d398326f99059fF775485246999027B3197955) |
+| Chart | [Dexscreener](https://dexscreener.com/bsc/0x5b39c5a553a7355eb47368a9af5ec5adb5c7e9d3) |
+| Website sale | [ibiticoin.com/shop.html](https://www.ibiticoin.com/shop.html), $0.10 per IBITI plus a 10% bonus |
+
+The pool opened on 01.12.2026 at $0.10 with 100 IBITI and 10 USDT. The LP tokens of this first liquidity were sent to `0x000000000000000000000000000000000000dEaD` ([transaction](https://bscscan.com/tx/0xa3a29de3675cc1dc5c1bc116dcabfbe8cbe191a8cf472ddd06acbfc966580a42)), so it cannot be withdrawn.
+
+### Previous token contracts
+
+Earlier versions of the token were deployed in 2025 under the same name and symbol. They are paused by the owner and no longer used; their tokens cannot be transferred or traded. The only official IBITI contract is the one above. Announcement: [ibiticoin.com/news.html](https://www.ibiticoin.com/news.html#contract-migration).
+
+| Contract | Paused on |
+|---|---|
+| `0x47F2FFCb164b2EeCCfb7eC436Dfb3637a457B9bb` | 01.11.2026 |
+| `0x5a9afF077690880Ff8A37942bdb2cC521916c7FF` | 29.11.2026 |
+| `0xa83825e09d3bf6ABf64efc70F08AdDF81A7Ba196` | 29.11.2026 |
+
 ### Distribution at deployment
 
 | Share | IBITI | Address |
